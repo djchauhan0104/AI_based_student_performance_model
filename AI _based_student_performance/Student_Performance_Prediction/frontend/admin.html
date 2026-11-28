@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Local administrator — Studywise</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/config.js?v=3"></script>
+  <script defer src="js/admin.js"></script>
+</head>
+<body class="app-page">
+  <header class="site-header app-header">
+    <a class="brand" href="index.html"><span class="brand-mark">S</span> studywise</a>
+    <nav><span class="admin-local-badge">LOCAL COMPUTER ONLY</span><a href="index.html">Public app</a></nav>
+  </header>
+  <main class="admin-wrap">
+    <section class="admin-heading">
+      <p class="eyebrow">PRIVATE LOCAL ADMINISTRATION</p>
+      <h1>Account and prediction overview</h1>
+      <p class="muted">Only use this page to review demo activity with users' knowledge. The dashboard is restricted to this computer.</p>
+    </section>
+    <section class="panel admin-warning">
+      <strong>Personal data notice</strong>
+      <p>This page displays account names, email addresses, and submitted prediction details. Never share screenshots or database exports without permission. Passwords and session tokens are never displayed.</p>
+    </section>
+    <section class="panel admin-login-panel" id="admin-login-panel">
+      <h2>Administrator sign-in</h2>
+      <p class="muted">Credentials come from the backend terminal environment; they are not student account credentials.</p>
+      <form id="admin-login-form">
+        <label for="admin-username">Admin username</label>
+        <input id="admin-username" name="username" autocomplete="username" required>
+        <label for="admin-password">Admin password</label>
+        <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+        <p class="form-message" id="admin-message" role="alert" aria-live="polite"></p>
+        <button class="button button-dark" type="submit">Sign in and view records</button>
+      </form>
+    </section>
+    <section id="admin-data" hidden>
+      <div class="admin-toolbar">
+        <div class="admin-stats">
+          <article class="panel"><span class="eyebrow">REGISTERED ACCOUNTS</span><strong id="account-count">—</strong></article>
+          <article class="panel"><span class="eyebrow">SAVED PREDICTIONS</span><strong id="prediction-count">—</strong></article>
+        </div>
+        <div class="admin-actions"><button class="button button-quiet" id="admin-refresh" type="button">Refresh</button><button class="button button-dark" id="admin-signout" type="button">Sign out</button></div>
+      </div>
+      <section class="panel admin-table-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACCOUNT DIRECTORY</p><h2>Registered accounts</h2></div><span class="required-note">Email is private account information</span></div>
+        <div class="table-scroll"><table class="comparison-table admin-table"><thead><tr><th>Name</th><th>Email</th><th>Registered</th><th>Predictions</th></tr></thead><tbody id="accounts-body"></tbody></table></div>
+      </section>
+      <section class="panel admin-table-panel">
+        <div class="panel-heading"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Prediction details</h2></div><span class="required-note">Most recent 500 records</span></div>
+        <div class="table-scroll"><table class="comparison-table admin-table"><thead><tr><th>When</th><th>Account</th><th>Stage</th><th>Study</th><th>Failures</th><th>Absences</th><th>G1</th><th>G2</th><th>Estimate</th><th>Model</th></tr></thead><tbody id="predictions-body"></tbody></table></div>
+      </section>
+      <p class="form-message" id="admin-refresh-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+</body>
+</html>

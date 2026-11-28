@@ -1,0 +1,241 @@
+{
+  "features": [
+    "studytime",
+    "failures",
+    "absences",
+    "g1",
+    "g2"
+  ],
+  "selected_model": "Linear regression",
+  "metrics": {
+    "mae": 0.746,
+    "rmse": 1.155,
+    "r2": 0.863
+  },
+  "model_comparison": [
+    {
+      "name": "Mean baseline",
+      "cv_mae": 2.428,
+      "cv_mae_std": 0.224,
+      "mae": 2.395,
+      "rmse": 3.173,
+      "r2": -0.032
+    },
+    {
+      "name": "Linear regression",
+      "cv_mae": 0.817,
+      "cv_mae_std": 0.109,
+      "mae": 0.746,
+      "rmse": 1.155,
+      "r2": 0.863
+    },
+    {
+      "name": "Random forest",
+      "cv_mae": 0.842,
+      "cv_mae_std": 0.106,
+      "mae": 0.736,
+      "rmse": 1.199,
+      "r2": 0.853
+    },
+    {
+      "name": "Gradient boosting",
+      "cv_mae": 0.819,
+      "cv_mae_std": 0.134,
+      "mae": 0.726,
+      "rmse": 1.226,
+      "r2": 0.846
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "g2",
+      "label": "Second-period grade",
+      "importance": 2.1908
+    },
+    {
+      "feature": "g1",
+      "label": "First-period grade",
+      "importance": 0.0939
+    },
+    {
+      "feature": "absences",
+      "label": "School absences",
+      "importance": 0.0072
+    },
+    {
+      "feature": "failures",
+      "label": "Past class failures",
+      "importance": -0.0062
+    },
+    {
+      "feature": "studytime",
+      "label": "Weekly study-time category",
+      "importance": -0.0071
+    }
+  ],
+  "training_rows": 649,
+  "target": "Final Portuguese-course grade G3 (0 to 20), displayed as a percentage",
+  "target_scale": 5.0,
+  "dataset_name": "UCI Student Performance \u2014 Portuguese language course",
+  "data_note": "649 public UCI records. G1 and G2 are previous-period grades and strongly correlate with G3; this is a later-term estimate, not early-term forecasting. The records come from two Portuguese secondary schools and may not generalize.",
+  "dataset_source": "https://archive.ics.uci.edu/dataset/320/student+performance",
+  "dataset_license": "CC BY 4.0; attribute UCI Machine Learning Repository and the cited authors.",
+  "evaluation_note": "A fixed 20% holdout is reported separately from 5-fold cross-validation on the training split. Metrics are in native grade points (0 to 20).",
+  "random_state": 42,
+  "scenarios": {
+    "early": {
+      "features": [
+        "studytime",
+        "failures",
+        "absences"
+      ],
+      "reference": [
+        2.0,
+        0.0,
+        2.0
+      ],
+      "selected_model": "Gradient boosting",
+      "metrics": {
+        "mae": 2.249,
+        "rmse": 2.903,
+        "r2": 0.136
+      },
+      "model_comparison": [
+        {
+          "name": "Mean baseline",
+          "cv_mae": 2.428,
+          "cv_mae_std": 0.224,
+          "mae": 2.395,
+          "rmse": 3.173,
+          "r2": -0.032
+        },
+        {
+          "name": "Linear regression",
+          "cv_mae": 2.157,
+          "cv_mae_std": 0.172,
+          "mae": 2.206,
+          "rmse": 2.88,
+          "r2": 0.15
+        },
+        {
+          "name": "Random forest",
+          "cv_mae": 2.207,
+          "cv_mae_std": 0.153,
+          "mae": 2.232,
+          "rmse": 2.938,
+          "r2": 0.115
+        },
+        {
+          "name": "Gradient boosting",
+          "cv_mae": 2.143,
+          "cv_mae_std": 0.161,
+          "mae": 2.249,
+          "rmse": 2.903,
+          "r2": 0.136
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "failures",
+          "label": "Past class failures",
+          "importance": 0.4457
+        },
+        {
+          "feature": "studytime",
+          "label": "Weekly study-time category",
+          "importance": 0.1065
+        },
+        {
+          "feature": "absences",
+          "label": "School absences",
+          "importance": 0.0591
+        }
+      ],
+      "training_rows": 649
+    },
+    "late": {
+      "features": [
+        "studytime",
+        "failures",
+        "absences",
+        "g1",
+        "g2"
+      ],
+      "reference": [
+        2.0,
+        0.0,
+        2.0,
+        11.0,
+        11.0
+      ],
+      "selected_model": "Linear regression",
+      "metrics": {
+        "mae": 0.746,
+        "rmse": 1.155,
+        "r2": 0.863
+      },
+      "model_comparison": [
+        {
+          "name": "Mean baseline",
+          "cv_mae": 2.428,
+          "cv_mae_std": 0.224,
+          "mae": 2.395,
+          "rmse": 3.173,
+          "r2": -0.032
+        },
+        {
+          "name": "Linear regression",
+          "cv_mae": 0.817,
+          "cv_mae_std": 0.109,
+          "mae": 0.746,
+          "rmse": 1.155,
+          "r2": 0.863
+        },
+        {
+          "name": "Random forest",
+          "cv_mae": 0.842,
+          "cv_mae_std": 0.106,
+          "mae": 0.736,
+          "rmse": 1.199,
+          "r2": 0.853
+        },
+        {
+          "name": "Gradient boosting",
+          "cv_mae": 0.819,
+          "cv_mae_std": 0.134,
+          "mae": 0.726,
+          "rmse": 1.226,
+          "r2": 0.846
+        }
+      ],
+      "feature_importance": [
+        {
+          "feature": "g2",
+          "label": "Second-period grade",
+          "importance": 2.1908
+        },
+        {
+          "feature": "g1",
+          "label": "First-period grade",
+          "importance": 0.0939
+        },
+        {
+          "feature": "absences",
+          "label": "School absences",
+          "importance": 0.0072
+        },
+        {
+          "feature": "failures",
+          "label": "Past class failures",
+          "importance": -0.0062
+        },
+        {
+          "feature": "studytime",
+          "label": "Weekly study-time category",
+          "importance": -0.0071
+        }
+      ],
+      "training_rows": 649
+    }
+  }
+}
